@@ -1,0 +1,54 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.colors-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    background-color: #15cd08;
+    height: 80vh;
+    width: 100vw;
+}
+
+.color {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+
+/* In my div with the color class, select the paragraph */
+.color p{
+    font-size: xx-large;
+    font-weight: bold;
+}
+
+.buttons-container {
+    height: 20vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+i{
+    font-size: 48px;
+}
+
+.ctrl-btn-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.5s;
+}
+
+.rotate {
+    animation: rotateAnim 0.5s linear;
+}
+
+@keyframes rotateAnim {
+    from {transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+}
