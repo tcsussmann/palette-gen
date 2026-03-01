@@ -35,6 +35,9 @@ function generateColors() {
 
         const p = color.querySelector('p');
         p.textContent = hexString;
+        checkTextContrast(rgbString, p);
+        const lockSpan = color.querySelector(".lock-icon");
+        checkTextContrast(rgbString, lockSpan);
     }
 
         generateBtn.classList.add('rotate'); // start rotation
