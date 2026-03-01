@@ -1,11 +1,20 @@
 const generateBtn = document.getElementById("generate-btn");
 const colors = document.getElementsByClassName("color");
-
+const popup = document.querySelector(".copy-container");
 // console.log(colors)
 // console.log(Math.floor(Math.random()*256))
 
 function rgbToHex(r,g,b){
     return "#" + [r,g,b].map(value => value.toString(16).padStart(2, "0")).join("");
+}
+
+function checkTextContrast(color, htmlElement){
+    const luminance = chroma(color).luminance();
+    if (luminance > 0.5){
+        htmlElement.style.color = "black"
+    } else {
+        htmlElement.style.color = "white"
+    }
 }
 
 // Generates a random color for each column and adds the hex color to the paragraph (p) of each of the columns
@@ -63,5 +72,35 @@ if (lockSpan) {
         lockSpan.innerHTML = '<i class="fa-solid fa-lock"></i>'
         }
     })
- }}
+ }
+
+
+
+
+
+ const p = color.querySelector('p');
+ p.addEventListener('click', () => {
+    copyToClipboard(p);
+ })
+}
+
+ function copyToClipboard(hex) {
+    const elem = document.createElement("textarea");
+    elem.value = hex.innerText;
+    document.body.appendChild(elem);
+    elem.select();
+    document.execCommand("copy");
+    document.body.removeChild(elem);
+    const popupBox = popup.children[0];
+    popup.classList.add("active");
+ }
+
+
+ popup.addEventListener("transitionend", () => {
+    const popupBox = popup.children[0];
+    popup.classList.remove("active");
+    popupBox.classList.remove("active");
+ })
  
+
+
